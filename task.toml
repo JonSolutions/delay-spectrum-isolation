@@ -1,0 +1,45 @@
+schema_version = "1.4"
+artifacts = ["/app/epatlas/solver.py"]
+
+[task]
+name = "afterquery/delay-spectrum-isolation"
+version = "3.0.0"
+description = "Repair a scientific Python solver that locates and classifies double roots of a two-parameter delay-system nonlinear eigenproblem, then recovers Jordan, monodromy, resolvent-moment, Puiseux, and root-count invariants."
+authors = [{ name = "Yasharth Singh", email = "yasharthsingh1777@gmail.com" }]
+keywords = ["nonlinear-eigenvalues", "exceptional-points", "delay-systems", "monodromy", "scientific-computing"]
+
+[metadata]
+author_name = "Yasharth Singh"
+author_email = "yasharthsingh1777@gmail.com"
+author_organization = "LifeCare Alliance"
+author_profile = "https://www.linkedin.com/in/singhyasharth"
+conflicts_of_interest = "None"
+domain = "mathematical-sciences"
+field = "applied-mathematics"
+subfield = "Exceptional-point classification and nonlinear spectral monodromy"
+tags = ["numerical-analysis", "nonlinear-eigenproblems", "exceptional-points", "contour-integrals", "delay-systems"]
+expert_time_estimate_hours = 32.0
+relevant_experience = "Software engineer with a Master of Computer Science and current Executive PhD study in Information Technology and Artificial Intelligence; professional experience includes Python, Java, Go, debugging, automated and regression testing, API validation, code review, UAT, technical documentation, and production-readiness testing."
+category = "Science"
+subcategory = "Applied Mathematics & Scientific Computing"
+difficulty_explanation = "The deterministic synthetic inputs contain two different algebraic double-root mechanisms that satisfy the same scalar conditions det(F)=0 and d det(F)/dz=0. A correct solver must isolate the double root inside each four-dimensional box, distinguish a defective EP2 from a semisimple two-dimensional nullspace, and then compute invariants whose definitions depend on that classification. The exceptional-point branch requires a gauge-fixed nonlinear Jordan chain and square-root Puiseux coefficients. Every box also requires contour resolvent moments and analytic branch tracking around a closed two-parameter loop, where the EP exchanges branches but the semisimple crossing does not. Independent root-count probes add a global argument-principle check. Applied mathematicians and numerical spectral-analysis researchers perform this kind of work in stability, waves, control, and non-Hermitian modeling. The difficulty is the interaction of nonlinear root isolation, rank classification, generalized eigenspaces, contour calculus, local perturbation theory, and branch topology, not hidden information or a tight timeout."
+solution_explanation = "The reference treats each search box as a four-real-variable nonlinear system for det(F)=0 and its z derivative, using multiple deterministic starts before classifying the converged singular matrix by SVD. It forms the invariant right-nullspace projector, solves a bordered system for the EP Jordan chain, evaluates the Puiseux relation, integrates resolvent moments on the supplied circle, follows the local root pair around the parameter loop by predictor-free repeated polishing and nearest continuation, and uses boundary phase winding for the global root counts. This is one valid implementation, not the source of verifier truth."
+verification_explanation = "The separate offline verifier receives only /app/epatlas/solver.py. Sealed matrices and expected degeneracies come from an authoring generator with retained latent construction parameters, so double-root locations and types are independent of the reference solver. The generator computes projectors, contour moments, local loop traces, monodromy, and count probes directly from those latent fixtures. During grading, the verifier additionally rebuilds F, Fz, Fzz, Fu, and Fv from the input and checks singular values, Jordan equations, normalization and gauge, and every Puiseux coefficient from an independent SVD-based left null vector. Candidate code runs as uid 10001 with no-new-privs, root-only sealed tests and reward logs, a private working directory, process-group termination, and a uid sweep for detached children."
+
+[verifier]
+timeout_sec = 1800.0
+environment_mode = "separate"
+
+[verifier.environment]
+network_mode = "no-network"
+
+[agent]
+timeout_sec = 14400.0
+
+[environment]
+network_mode = "public"
+build_timeout_sec = 7200.0
+cpus = 2
+memory_mb = 4096
+storage_mb = 10240
+gpus = 0
